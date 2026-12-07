@@ -2,7 +2,7 @@
 
 Native Kotlin / Jetpack Compose UI/UX prototip. Admin va Agent alohida navigatsiyaga ega; ma’lumotlar lokal namuna va SharedPreferences bilan ishlaydi. Dealer backend va haqiqiy login yo‘q.
 
-GitHub: [JurabekPM/rizo-dealer-native](https://github.com/JurabekPM/rizo-dealer-native) — **private**, asosiy branch `main`.
+GitHub: [JurabekPM/rizo-dealer-native](https://github.com/JurabekPM/rizo-dealer-native) — asosiy branch `main`.
 
 ## Yangi developer yoki Gemini uchun
 
@@ -45,4 +45,4 @@ Bu source fayllarni topshirish paytidagi SHA-256 manifest bilan solishtiradi; ma
 
 ## GitHub va keyingi o‘zgarishlar
 
-Loyiha Git bilan kuzatiladi. [GitHub ish tartibi](docs/GITHUB_WORKFLOW_UZ.md) — scope tekshiruvi, commit va push qoidalari. Lokal sozlamalar/buildlar/credentials repozitoriyga kiritilmaydi. Bir papkada bir vaqtda bitta agent kod yozadi.
+Loyiha Git bilan kuzatiladi. [GitHub ish tartibi](docs/GITHUB_WORKFLOW_UZ.md) — Issue, branch, PR, tekshiruv va merge qoidalari. Lokal sozlamalar/buildlar/credentials repozitoriyga kiritilmaydi. Bir papkada bir vaqtda bitta agent kod yozadi.

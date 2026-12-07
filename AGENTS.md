@@ -73,10 +73,9 @@ $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
 
 Use `docs/REGRESSION_CHECKLIST_UZ.md` selectively. Report build/test results accurately and any unverified UI limitations. Documentation-only edits do not require rebuilding the APK. Update handoff docs after behavior changes. Do not overwrite the baseline hash manifest to hide unexpected modifications.
 
-## GitHub workflow — 2026-10-22
+## GitHub workflow — 2026-12-07
 
-This project now uses Git. See `docs/GITHUB_WORKFLOW_UZ.md`.
-The user authorized committing and pushing completed, task-scoped changes to the project's own GitHub repository after validation. Check `git remote -v`, branch, status and diff first. Do not include unrelated changes, credentials, device settings or build output. Do not force-push or erase history. Report actual push success or the remaining blocker. One writer per checkout; parallel agents use separate worktrees.
+Use GitHub Issues to track tasks and a separate branch with a pull request for changes to main. Link the issue in the PR, record verification, and merge through GitHub after the required checks and review. See docs/GITHUB_WORKFLOW_UZ.md. Keep unrelated local edits and secrets out of each branch.
 
 ## Agent request flow — 2026-10-24
 
