@@ -75,7 +75,7 @@ Use `docs/REGRESSION_CHECKLIST_UZ.md` selectively. Report build/test results acc
 
 ## GitHub workflow — 2026-12-07
 
-Use GitHub Issues to track tasks and a separate branch with a pull request for changes to main. Link the issue in the PR, record verification, and merge through GitHub after the required checks and review. See docs/GITHUB_WORKFLOW_UZ.md. Keep unrelated local edits and secrets out of each branch.
+Use a separate task branch and a pull request for changes to `main`. Track the task in the chat and record the result and verification in the PR. A GitHub Issue is optional. Merge after review and relevant checks pass. See `docs/GITHUB_WORKFLOW_UZ.md`. Keep unrelated local edits and secrets out of each branch.
 
 ## Agent request flow — 2026-10-24
 

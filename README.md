@@ -45,4 +45,4 @@ Bu source fayllarni topshirish paytidagi SHA-256 manifest bilan solishtiradi; ma
 
 ## GitHub va keyingi o‘zgarishlar
 
-Loyiha Git bilan kuzatiladi. [GitHub ish tartibi](docs/GITHUB_WORKFLOW_UZ.md) — Issue, branch, PR, tekshiruv va merge qoidalari. Lokal sozlamalar/buildlar/credentials repozitoriyga kiritilmaydi. Bir papkada bir vaqtda bitta agent kod yozadi.
+Loyiha Git bilan kuzatiladi. [GitHub ish tartibi](docs/GITHUB_WORKFLOW_UZ.md) — branch, PR, tekshiruv va merge qoidalari. Lokal sozlamalar/buildlar/credentials repozitoriyga kiritilmaydi. Bir papkada bir vaqtda bitta agent kod yozadi.
