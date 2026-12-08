@@ -55,10 +55,11 @@ ADB transport raqamini har safar qayta aniqlang; eski 1/8 raqamiga ishonmang.
 
 Kod manba haqiqatidir; hujjat undan farq qilsa avval tekshiring. Yangi topshiriq oldingi talabni almashtirishi mumkin; eskisini bilib-bilmasdan qaytarmang.
 
-## GitHub workflow — 2026-10-22
+## GitHub workflow — 2026-12-08
 
-This project now uses Git. See `docs/GITHUB_WORKFLOW_UZ.md`.
-The user authorized committing and pushing completed, task-scoped changes to the project's own GitHub repository after validation. Check `git remote -v`, branch, status and diff first. Do not include unrelated changes, credentials, device settings or build output. Do not force-push or erase history. Report actual push success or the remaining blocker. One writer per checkout; parallel agents use separate worktrees.
+- Start new tasks from updated `origin/main` in separate `codex/...` worktrees. Parallel agents use separate worktrees. Track requirements in chat or an existing task card. Create a GitHub Issue only when requested.
+- Push scoped commits to the task branch and normally start with a Draft PR against `main`. Record the result, passed checks and outstanding verification in the PR. Use the same PR for fixes. Review **Files changed** and **Checks**, then use GitHub’s **Merge pull request** when authorized and ready.
+- After GitHub shows **Merged**, fast-forward the clean Android Studio `main` checkout only when its HEAD is an ancestor of `origin/main`. Preserve unrelated edits and local commits. See `docs/GITHUB_WORKFLOW_UZ.md`.
 
 ## 2026-10-24: Agent Заявка
 
