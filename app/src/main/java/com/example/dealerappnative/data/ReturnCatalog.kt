@@ -2,16 +2,29 @@ package com.example.dealerappnative.data
 
 import com.example.dealerappnative.R
 import com.example.dealerappnative.model.PickerProduct
+import com.example.dealerappnative.model.matchesCatalogQuery
 
 internal data class ReturnCatalogProduct(
-    override val name: String, override val price: Long, val available: Int, val barcode: String,
+    override val name: String, override val price: Long, val available: Int, override val barcode: String,
     val originalQuantity: Int = available, override val photo: Int? = null
 ) : PickerProduct {
     override val id: String get() = barcode
+    override val article: String? get() = returnCatalogArticleByBarcode[barcode]
     override val stock: Int get() = available
     // Stable sample source document, independent of the quantity being returned.
     val orderNumber: String get() = (40_873_230L + barcode.takeLast(4).toLong()).toString()
 }
+
+// Only fixtures whose catalog names specify a model have an article.
+private val returnCatalogArticleByBarcode = mapOf(
+    "2300000000001" to "GSR 120-LI",
+    "2300000000002" to "D25134K",
+    "2300000000006" to "EVN-A200-2",
+    "2300000000007" to "EMM-800",
+    "2300000000008" to "EMM-200",
+    "2300000000009" to "GWS 750",
+    "2300000000010" to "4329",
+)
 
 /** Local fixtures. The first four entries retain their previous positions and prices. */
 internal val returnCatalog = listOf(
@@ -36,6 +49,12 @@ internal val returnCatalog = listOf(
     ReturnCatalogProduct("Перчатки рабочие усиленные", 22_000L, 45, "2300000000019", 50),
     ReturnCatalogProduct("Набор шестигранных ключей, 9 шт", 79_000L, 17, "2300000000020", 20)
 )
+
+internal fun returnPickerIndexes(query: String): List<Int> {
+    val search = query.trim()
+    return returnCatalog.indices.filter { returnCatalog[it].matchesCatalogQuery(search) }
+        .sortedBy { returnCatalog[it].available <= 0 }
+}
 
 /** Restored drafts can predate catalogue additions; missing positions start unselected. */
 internal fun normalizeReturnQuantities(values: List<Int>): List<Int> = returnCatalog.mapIndexed { index, product ->

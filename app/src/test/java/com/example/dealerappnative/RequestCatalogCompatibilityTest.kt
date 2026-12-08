@@ -52,6 +52,20 @@ class RequestCatalogCompatibilityTest {
         assertTrue(requestPickerIndexes(draft, selectedOnly = true).isEmpty())
     }
 
+    @Test fun requestAndReturnFindTheSameModelAndBarcodeWithoutChangingDraftIndexes() {
+        val hammerIndex = 6
+        val hammer = returnCatalog[hammerIndex]
+        assertEquals("EMM-800", hammer.article)
+        assertEquals(hammer.article, requestCatalog[hammerIndex].article)
+        assertEquals(hammer.barcode, requestCatalog[hammerIndex].barcode)
+        assertEquals(listOf(hammerIndex), requestPickerIndexes(emptyList(), "  emm-800  "))
+        assertEquals(listOf(hammerIndex), returnPickerIndexes("  emm-800  "))
+        assertEquals(listOf(hammerIndex), requestPickerIndexes(emptyList(), hammer.barcode))
+        assertEquals(listOf(hammerIndex), returnPickerIndexes(hammer.barcode))
+        assertEquals(requestCatalog.lastIndex, requestPickerIndexes(emptyList(), "R18DD3-0").single())
+        assertNull(requestCatalog.last().barcode)
+    }
+
     @Test fun summaryIncludesAllQuantitiesAtCurrentPricesEvenWhenSearchHidesThem() {
         val draft = MutableList(requestCatalog.size) { 0 }.apply { this[0] = 2; this[4] = 3 }
         val expected = requestCatalog[0].price * 2L + 450_000L * 3L
