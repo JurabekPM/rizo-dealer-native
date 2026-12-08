@@ -52,6 +52,62 @@ class RequestCatalogCompatibilityTest {
         assertTrue(requestPickerIndexes(draft, selectedOnly = true).isEmpty())
     }
 
+    @Test fun requestAndReturnFindTheSameModelAndBarcodeWithoutChangingDraftIndexes() {
+        val hammerIndex = 6
+        val hammer = returnCatalog[hammerIndex]
+        assertEquals("EMM-800", hammer.article)
+        assertEquals(hammer.article, requestCatalog[hammerIndex].article)
+        assertEquals(hammer.barcode, requestCatalog[hammerIndex].barcode)
+        assertEquals(listOf(hammerIndex), requestPickerIndexes(emptyList(), "  emm-800  "))
+        assertEquals(listOf(hammerIndex), returnPickerIndexes("  emm-800  "))
+        assertEquals(listOf(hammerIndex), requestPickerIndexes(emptyList(), hammer.barcode))
+        assertEquals(listOf(hammerIndex), returnPickerIndexes(hammer.barcode))
+        val ryobiIndex = requestPickerIndexes(emptyList(), "R18DD3-0").single()
+        assertEquals("request-ryobi-r18dd3", requestCatalog[ryobiIndex].id)
+        assertNull(requestCatalog[ryobiIndex].barcode)
+    }
+
+    @Test fun extendedDemoRowsMatchFullTextAndRespectAvailableStockInBothPickers() {
+        val requests = requestPickerIndexes(emptyList(), "расширенный комплект")
+        val returns = returnPickerIndexes("расширенный комплект")
+        assertEquals(3, requests.size)
+        assertEquals(requests.map { requestCatalog[it].id }, returns.map { returnCatalog[it].id })
+
+        requests.zip(returns).forEach { (requestIndex, returnIndex) ->
+            val request = requestCatalog[requestIndex]
+            val product = returnCatalog[returnIndex]
+            assertTrue(product.name.length > 100)
+            assertEquals(product.article, request.article)
+            product.article?.let { article ->
+                assertTrue(article.length > 35)
+                assertEquals(listOf(requestIndex), requestPickerIndexes(emptyList(), article.lowercase()))
+                assertEquals(listOf(returnIndex), returnPickerIndexes(article.lowercase()))
+            }
+            assertEquals(listOf(requestIndex), requestPickerIndexes(emptyList(), product.barcode))
+            assertEquals(listOf(returnIndex), returnPickerIndexes(product.barcode))
+        }
+
+        val available = requests.first()
+        val outOfStockRequest = requests[1]
+        val returnable = returns[1]
+        val requestDraft = stepRequestPickerQuantity(emptyList(), available, 2)
+        assertEquals(2, requestDraft[available])
+        assertEquals(2L * requestCatalog[available].price, requestPickerTotal(requestDraft))
+        assertEquals(requestDraft, stepRequestPickerQuantity(requestDraft, outOfStockRequest, 1))
+        assertEquals(1, stepReturnPickerQuantity(emptyList(), returnable, 1)[returnable])
+        assertEquals(listOf(available), requestPickerIndexes(emptyList(), "регулировки момента"))
+        assertEquals(listOf(returnable), returnPickerIndexes("ограничителем глубины"))
+
+        val barcodeOnlyRequest = requests.last()
+        val barcodeOnlyReturn = returns.last()
+        assertNull(requestCatalog[barcodeOnlyRequest].article)
+        assertNull(returnCatalog[barcodeOnlyReturn].article)
+        assertEquals(listOf(barcodeOnlyRequest), requestPickerIndexes(emptyList(), "органайзером для оснастки"))
+        assertEquals(listOf(barcodeOnlyReturn), returnPickerIndexes("органайзером для оснастки"))
+        assertEquals(requestDraft, stepRequestPickerQuantity(requestDraft, barcodeOnlyRequest, 1))
+        assertEquals(0, stepReturnPickerQuantity(emptyList(), barcodeOnlyReturn, 1)[barcodeOnlyReturn])
+    }
+
     @Test fun summaryIncludesAllQuantitiesAtCurrentPricesEvenWhenSearchHidesThem() {
         val draft = MutableList(requestCatalog.size) { 0 }.apply { this[0] = 2; this[4] = 3 }
         val expected = requestCatalog[0].price * 2L + 450_000L * 3L
@@ -65,7 +121,8 @@ class RequestCatalogCompatibilityTest {
     }
 
     @Test fun referenceDisplayOrderCannotReassignAnExistingDraftToDifferentProducts() {
-        val oldIds = returnCatalog.map { it.barcode }
+        val oldIds = (1..20).map { "230000000" + it.toString().padStart(4, '0') } +
+            listOf("request-xgt-40v", "request-ryobi-r18dd3")
         assertEquals(oldIds, requestCatalog.take(oldIds.size).map { it.id })
         val oldDraft = oldIds.indices.map { if (it == 3) 0 else 2 }
         val restored = normalizeRequestQuantities(oldDraft)

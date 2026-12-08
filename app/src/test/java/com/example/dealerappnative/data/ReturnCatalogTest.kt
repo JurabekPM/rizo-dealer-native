@@ -47,7 +47,7 @@ class ReturnCatalogTest {
         val normalized = normalizeReturnQuantities(listOf(-1, 999))
         assertEquals(0, normalized[0])
         assertEquals(returnCatalog[1].available, normalized[1])
-        assertTrue(returnCatalog.all { it.available in 1..99 && it.originalQuantity >= it.available })
+        assertTrue(returnCatalog.all { it.available in 0..99 && it.originalQuantity >= it.available })
     }
 
     @Test fun sourceDocumentsAndProductIdentitiesRemainDistinct() {

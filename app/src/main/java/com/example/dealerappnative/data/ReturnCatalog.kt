@@ -2,19 +2,34 @@ package com.example.dealerappnative.data
 
 import com.example.dealerappnative.R
 import com.example.dealerappnative.model.PickerProduct
+import com.example.dealerappnative.model.matchesCatalogQuery
 
 internal data class ReturnCatalogProduct(
-    override val name: String, override val price: Long, val available: Int, val barcode: String,
+    override val name: String, override val price: Long, val available: Int, override val barcode: String,
     val originalQuantity: Int = available, override val photo: Int? = null
 ) : PickerProduct {
     override val id: String get() = barcode
+    override val article: String? get() = returnCatalogArticleByBarcode[barcode]
     override val stock: Int get() = available
     // Stable sample source document, independent of the quantity being returned.
     val orderNumber: String get() = (40_873_230L + barcode.takeLast(4).toLong()).toString()
 }
 
-/** Local fixtures. The first four entries retain their previous positions and prices. */
-internal val returnCatalog = listOf(
+// Known catalog models and the explicit codes of the extended demo rows.
+private val returnCatalogArticleByBarcode = mapOf(
+    "2300000000001" to "GSR 120-LI",
+    "2300000000002" to "D25134K",
+    "2300000000006" to "EVN-A200-2",
+    "2300000000007" to "EMM-800",
+    "2300000000008" to "EMM-200",
+    "2300000000009" to "GWS 750",
+    "2300000000010" to "4329",
+    "2300000000021" to "CXT-12V-2X2AH-BRUSHLESS-CASE-SERVICE-EXTENDED",
+    "2300000000022" to "D25134K-SDSPLUS-CASE-DEPTHSTOP-SERVICE-EXTENDED",
+)
+
+/** Existing rows retain their previous positions and prices. */
+internal val standardReturnCatalog = listOf(
     ReturnCatalogProduct("Дрель-шуруповёрт Bosch GSR 120-LI", 350_000L, 25, "2300000000001", 30),
     ReturnCatalogProduct("Перфоратор DeWalt D25134K", 425_000L, 12, "2300000000002", 15, R.drawable.return_dewalt),
     ReturnCatalogProduct("Аккумуляторная пила Makita CXT", 500_000L, 20, "2300000000003", 24),
@@ -36,6 +51,45 @@ internal val returnCatalog = listOf(
     ReturnCatalogProduct("Перчатки рабочие усиленные", 22_000L, 45, "2300000000019", 50),
     ReturnCatalogProduct("Набор шестигранных ключей, 9 шт", 79_000L, 17, "2300000000020", 20)
 )
+
+// Keep these after the regular catalogs so saved draft positions remain stable.
+internal val extendedReturnProducts = listOf(
+    ReturnCatalogProduct(
+        name = "Расширенный комплект Makita CXT: аккумуляторная дрель-шуруповёрт с бесщёточным двигателем, " +
+            "двумя аккумуляторами, кейсом, быстрозажимным патроном и муфтой регулировки момента",
+        price = 1_275_000L,
+        available = 12,
+        barcode = "2300000000021",
+        originalQuantity = 15,
+        photo = R.drawable.return_makita,
+    ),
+    ReturnCatalogProduct(
+        name = "Расширенный комплект DeWalt D25134K: профессиональный перфоратор SDS-Plus " +
+            "с кейсом, сменным патроном, боковой рукояткой и ограничителем глубины",
+        price = 1_895_000L,
+        available = 3,
+        barcode = "2300000000022",
+        originalQuantity = 5,
+        photo = R.drawable.return_dewalt,
+    ),
+    ReturnCatalogProduct(
+        name = "Расширенный комплект Ryobi ONE+: аккумуляторная дрель-шуруповёрт R18DD3 для работы с деревом и металлом, " +
+            "с набором бит, запасным аккумулятором, зарядным устройством и органайзером для оснастки",
+        price = 1_475_000L,
+        available = 0,
+        barcode = "2300000000023",
+        originalQuantity = 8,
+        photo = R.drawable.request_ryobi,
+    ),
+)
+
+internal val returnCatalog = standardReturnCatalog + extendedReturnProducts
+
+internal fun returnPickerIndexes(query: String): List<Int> {
+    val search = query.trim()
+    return returnCatalog.indices.filter { returnCatalog[it].matchesCatalogQuery(search) }
+        .sortedBy { returnCatalog[it].available <= 0 }
+}
 
 /** Restored drafts can predate catalogue additions; missing positions start unselected. */
 internal fun normalizeReturnQuantities(values: List<Int>): List<Int> = returnCatalog.mapIndexed { index, product ->

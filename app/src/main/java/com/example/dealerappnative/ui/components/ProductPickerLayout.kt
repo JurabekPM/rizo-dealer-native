@@ -2,6 +2,7 @@ package com.example.dealerappnative.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +34,8 @@ internal fun ProductPickerHeader(query: String, onQuery: (String) -> Unit, onBac
 internal fun ProductPickerFooter(count: Int, total: Long, label: String, enabled: Boolean, onConfirm: () -> Unit) {
     BottomActionPanel(spacing = 12.dp) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("Выбрано:", style = RequestPickerDesign.unit, color = DealerDesign.secondary)
+            Spacer(Modifier.width(4.dp))
             SlidingNumber(count.toLong(), RequestPickerDesign.unit, DealerDesign.secondary,
                 suffix = " ${productWord(count)}")
             Spacer(Modifier.weight(1f))

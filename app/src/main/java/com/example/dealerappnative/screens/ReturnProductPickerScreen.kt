@@ -32,11 +32,7 @@ internal fun ReturnProductPickerScreen(initial: List<Int>, orderDate: String, on
     val listState = rememberLazyListState()
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
-    val indexes = remember(query) {
-        returnCatalog.indices.filter {
-            returnCatalog[it].name.contains(query.trim(), true) || returnCatalog[it].barcode.contains(query.trim())
-        }.sortedBy { returnCatalog[it].available <= 0 }
-    }
+    val indexes = remember(query) { returnPickerIndexes(query) }
     val back: () -> Unit = { keyboard?.hide(); onBack() }
     BackHandler(onBack = back)
     Column(Modifier.fillMaxSize().background(DealerDesign.surface).imePadding()) {
@@ -51,9 +47,8 @@ internal fun ReturnProductPickerScreen(initial: List<Int>, orderDate: String, on
                     RequestPickerProduct(product, quantities[index], onStep = { step ->
                         draft = stepReturnPickerQuantity(draft, index, step)
                     }, onEditQuantity = { quantityIndex = index }, unavailableText = "Нет товаров для возврата",
+                        availableText = "Можно вернуть: ${product.available} шт",
                         supportingContent = {
-                            Text("Можно вернуть: ${product.available} шт", style = RequestPickerDesign.detail,
-                                color = DealerDesign.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text("Заявка: $orderDate · ${product.originalQuantity} шт", style = RequestPickerDesign.detail,
                                 color = DealerDesign.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         })
