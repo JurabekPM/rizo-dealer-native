@@ -73,9 +73,11 @@ $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
 
 Use `docs/REGRESSION_CHECKLIST_UZ.md` selectively. Report build/test results accurately and any unverified UI limitations. Documentation-only edits do not require rebuilding the APK. Update handoff docs after behavior changes. Do not overwrite the baseline hash manifest to hide unexpected modifications.
 
-## GitHub workflow — 2026-12-07
+## GitHub workflow — 2026-12-08
 
-Use a separate task branch and a pull request for changes to `main`. Track the task in the chat and record the result and verification in the PR. A GitHub Issue is optional. Merge after review and relevant checks pass. See `docs/GITHUB_WORKFLOW_UZ.md`. Keep unrelated local edits and secrets out of each branch.
+- Start new tasks from updated `origin/main` in separate `codex/...` worktrees. Parallel agents use separate worktrees. Track requirements in chat or an existing task card. Create a GitHub Issue only when requested.
+- Push scoped commits to the task branch and normally start with a Draft PR against `main`. Record the result, passed checks and outstanding verification in the PR. Use the same PR for fixes. Review **Files changed** and **Checks**, then use GitHub’s **Merge pull request** when authorized and ready.
+- After GitHub shows **Merged**, fast-forward the clean Android Studio `main` checkout only when its HEAD is an ancestor of `origin/main`. Preserve unrelated edits and local commits. See `docs/GITHUB_WORKFLOW_UZ.md`.
 
 ## Agent request flow — 2026-10-24
 
