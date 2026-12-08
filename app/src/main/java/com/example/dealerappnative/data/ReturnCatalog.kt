@@ -15,7 +15,7 @@ internal data class ReturnCatalogProduct(
     val orderNumber: String get() = (40_873_230L + barcode.takeLast(4).toLong()).toString()
 }
 
-// Only fixtures whose catalog names specify a model have an article.
+// Known catalog models and the explicit codes of the extended demo rows.
 private val returnCatalogArticleByBarcode = mapOf(
     "2300000000001" to "GSR 120-LI",
     "2300000000002" to "D25134K",
@@ -24,10 +24,12 @@ private val returnCatalogArticleByBarcode = mapOf(
     "2300000000008" to "EMM-200",
     "2300000000009" to "GWS 750",
     "2300000000010" to "4329",
+    "2300000000021" to "CXT-12V-2X2AH-BRUSHLESS-CASE-SERVICE-EXTENDED",
+    "2300000000022" to "D25134K-SDSPLUS-CASE-DEPTHSTOP-SERVICE-EXTENDED",
 )
 
-/** Local fixtures. The first four entries retain their previous positions and prices. */
-internal val returnCatalog = listOf(
+/** Existing rows retain their previous positions and prices. */
+internal val standardReturnCatalog = listOf(
     ReturnCatalogProduct("Дрель-шуруповёрт Bosch GSR 120-LI", 350_000L, 25, "2300000000001", 30),
     ReturnCatalogProduct("Перфоратор DeWalt D25134K", 425_000L, 12, "2300000000002", 15, R.drawable.return_dewalt),
     ReturnCatalogProduct("Аккумуляторная пила Makita CXT", 500_000L, 20, "2300000000003", 24),
@@ -49,6 +51,30 @@ internal val returnCatalog = listOf(
     ReturnCatalogProduct("Перчатки рабочие усиленные", 22_000L, 45, "2300000000019", 50),
     ReturnCatalogProduct("Набор шестигранных ключей, 9 шт", 79_000L, 17, "2300000000020", 20)
 )
+
+// Keep these after the regular catalogs so saved draft positions remain stable.
+internal val extendedReturnProducts = listOf(
+    ReturnCatalogProduct(
+        name = "Расширенный комплект Makita CXT: аккумуляторная дрель-шуруповёрт с бесщёточным двигателем, " +
+            "двумя аккумуляторами, кейсом, быстрозажимным патроном и муфтой регулировки момента",
+        price = 1_275_000L,
+        available = 12,
+        barcode = "2300000000021",
+        originalQuantity = 15,
+        photo = R.drawable.return_makita,
+    ),
+    ReturnCatalogProduct(
+        name = "Расширенный комплект DeWalt D25134K: профессиональный перфоратор SDS-Plus " +
+            "с кейсом, сменным патроном, боковой рукояткой и ограничителем глубины",
+        price = 1_895_000L,
+        available = 3,
+        barcode = "2300000000022",
+        originalQuantity = 5,
+        photo = R.drawable.return_dewalt,
+    ),
+)
+
+internal val returnCatalog = standardReturnCatalog + extendedReturnProducts
 
 internal fun returnPickerIndexes(query: String): List<Int> {
     val search = query.trim()

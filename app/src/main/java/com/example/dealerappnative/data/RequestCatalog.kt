@@ -10,7 +10,7 @@ internal data class RequestCatalogProduct(override val id: String, override val 
     override val barcode: String? = null) : PickerProduct
 
 /** Existing positions/IDs stay stable for restored drafts; display sorting is UI-only. */
-internal val requestCatalog = returnCatalog.mapIndexed { index, product ->
+internal val requestCatalog = standardReturnCatalog.mapIndexed { index, product ->
     RequestCatalogProduct(product.barcode,
         if (index == 4) "Аккумуляторная дрель Makita" else product.name,
         if (index == 4) 450_000L else product.price,
@@ -28,7 +28,17 @@ internal val requestCatalog = returnCatalog.mapIndexed { index, product ->
         35, R.drawable.request_xgt, displayOrder = 3),
     RequestCatalogProduct("request-ryobi-r18dd3", "Аккумуляторная дрель-шуруповерт Ryobi R18DD3-0", 500_000L,
         150, R.drawable.request_ryobi, displayOrder = 4, article = "R18DD3-0")
-)
+) + extendedReturnProducts.mapIndexed { index, product ->
+    RequestCatalogProduct(
+        id = product.id,
+        name = product.name,
+        price = product.price,
+        stock = if (index == 0) product.available else 0,
+        photo = product.photo,
+        article = product.article,
+        barcode = product.barcode,
+    )
+}
 
 internal fun normalizeRequestQuantities(values: List<Int>): List<Int> = requestCatalog.mapIndexed { index, product ->
     values.getOrElse(index) { 0 }.coerceIn(0, product.stock)
