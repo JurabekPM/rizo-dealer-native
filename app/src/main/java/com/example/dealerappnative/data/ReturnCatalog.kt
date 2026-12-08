@@ -72,6 +72,15 @@ internal val extendedReturnProducts = listOf(
         originalQuantity = 5,
         photo = R.drawable.return_dewalt,
     ),
+    ReturnCatalogProduct(
+        name = "Расширенный комплект Ryobi ONE+: аккумуляторная дрель-шуруповёрт R18DD3 для работы с деревом и металлом, " +
+            "с набором бит, запасным аккумулятором, зарядным устройством и органайзером для оснастки",
+        price = 1_475_000L,
+        available = 0,
+        barcode = "2300000000023",
+        originalQuantity = 8,
+        photo = R.drawable.request_ryobi,
+    ),
 )
 
 internal val returnCatalog = standardReturnCatalog + extendedReturnProducts
