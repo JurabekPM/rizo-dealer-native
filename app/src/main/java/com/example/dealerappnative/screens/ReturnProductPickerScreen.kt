@@ -47,12 +47,8 @@ internal fun ReturnProductPickerScreen(initial: List<Int>, orderDate: String, on
                     RequestPickerProduct(product, quantities[index], onStep = { step ->
                         draft = stepReturnPickerQuantity(draft, index, step)
                     }, onEditQuantity = { quantityIndex = index }, unavailableText = "Нет товаров для возврата",
-                        availableText = null,
+                        availableText = "Можно вернуть: ${product.available} шт",
                         supportingContent = {
-                            if (product.available > 0) {
-                                Text("Можно вернуть: ${product.available} шт", style = RequestPickerDesign.detail,
-                                    color = DealerDesign.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }
                             Text("Заявка: $orderDate · ${product.originalQuantity} шт", style = RequestPickerDesign.detail,
                                 color = DealerDesign.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         })
